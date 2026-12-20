@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://i.scdn.co data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lyricscape</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#stage">Skip to visualization</a>
+<div id="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grain"></div></div>
+
+<header id="topbar" role="toolbar" aria-label="Display settings">
+  <div class="brand" aria-hidden="true">Lyricscape</div>
+  <label class="field">Size
+    <input id="size" type="range" min="60" max="170" step="5" value="100" aria-label="Text size">
+  </label>
+  <label class="field">Font
+    <select id="font" aria-label="Font"></select>
+  </label>
+  <label class="field">Aesthetic
+    <select id="palette" aria-label="Aesthetic"></select>
+  </label>
+  <label class="check"><input id="lyricsOn" type="checkbox" checked> Lyrics</label>
+  <span class="spacer"></span>
+  <button id="lock" class="icon" type="button" aria-pressed="false" title="Lock (L): hides controls and keeps the display awake"><span aria-hidden="true">&#128275;</span><span class="lbl">Lock</span></button>
+  <button id="pin" class="icon" type="button" aria-pressed="false" title="Keep on top (P)"><span aria-hidden="true">&#128204;</span><span class="lbl">Pin</span></button>
+  <button id="mini" class="icon" type="button" aria-pressed="false" title="Mini player (M)"><span aria-hidden="true">&#9635;</span><span class="lbl">Mini</span></button>
+  <span id="conn" class="chip" role="status"><i aria-hidden="true"></i><span id="connText">Not connected</span></span>
+  <button id="connBtn" class="primary" type="button">Connect Spotify</button>
+  <button id="setupBtn" class="icon" type="button" title="Spotify setup" aria-label="Spotify setup"><span aria-hidden="true">&#9881;</span></button>
+</header>
+
+<div id="banner" role="alert" hidden></div>
+
+<main id="stage" tabindex="-1" aria-label="Lyric visualization"></main>
+<div id="overlay" role="status" hidden></div>
+<div id="sr" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+<div id="mini-ui" aria-hidden="true"><img id="miniArt" alt=""><div><b id="miniTitle"></b><span id="miniLine"></span></div></div>
+
+<footer id="dock">
+  <div class="np">
+    <img id="art" alt="" width="52" height="52">
+    <div class="meta"><b id="title">Nothing playing</b><span id="artist">Start a song in Spotify</span></div>
+  </div>
+  <div class="transport" role="group" aria-label="Playback">
+    <button id="prevTrack" class="icon" type="button" aria-label="Previous track" title="Previous track (Premium)">&#9198;</button>
+    <button id="playPause" class="icon big" type="button" aria-label="Play or pause" title="Play/pause (Space, Premium)">&#9199;</button>
+    <button id="nextTrack" class="icon" type="button" aria-label="Next track" title="Next track (Premium)">&#9197;</button>
+  </div>
+  <div class="styles" role="group" aria-label="Visualization style">
+    <button id="prevStyle" class="icon" type="button" aria-label="Previous style" title="Previous style (Left arrow)">&#8249;</button>
+    <div id="gallery" role="radiogroup" aria-label="Styles"></div>
+    <button id="nextStyle" class="icon" type="button" aria-label="Next style" title="Next style (Right arrow)">&#8250;</button>
+  </div>
+  <div class="credit" id="credit"></div>
+  <div class="bar" aria-hidden="true"><i id="progress"></i></div>
+</footer>
+
+<button id="unlock" type="button" hidden>Unlock (L)</button>
+
+<dialog id="setup" aria-labelledby="setupTitle">
+  <form method="dialog">
+    <h2 id="setupTitle">Connect to Spotify</h2>
+    <p>Lyricscape signs in with your own Spotify developer app, so no password or secret is ever stored here.</p>
+    <ol>
+      <li>Open the <a href="#" data-ext="https://developer.spotify.com/dashboard">Spotify Developer Dashboard</a> and create an app.</li>
+      <li>Add this redirect URI exactly: <code id="redirect"></code> <button id="copyRedirect" type="button" class="link">Copy</button></li>
+      <li>Tick <b>Web API</b>, save, then paste the app's <b>Client ID</b> below.</li>
+    </ol>
+    <label class="stack">Client ID
+      <input id="clientId" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="32" placeholder="32 letters and numbers">
+    </label>
+    <p id="setupMsg" class="hint" role="status"></p>
+    <div class="row"><button value="cancel" type="submit" class="ghost">Close</button><button id="saveClient" type="button" class="primary">Save and connect</button></div>
+  </form>
+</dialog>
+
+<script src="visuals.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
