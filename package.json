@@ -1,0 +1,36 @@
+{
+  "name": "lyricscape",
+  "productName": "Lyricscape",
+  "version": "1.0.0",
+  "description": "Spotify now-playing as an immersive, animated lyric visualization.",
+  "main": "main.js",
+  "author": "HASI Designs",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/core.test.js",
+    "dist:mac": "node write-build-config.js && electron-builder --mac --publish never",
+    "dist:win": "node write-build-config.js && electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.hasidesigns.lyricscape",
+    "productName": "Lyricscape",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "preload.js", "spotify.js", "lyrics.js", "core.js", "index.html", "styles.css", "app.js", "visuals.js", "build-config.json", "package.json"],
+    "mac": {
+      "category": "public.app-category.music",
+      "target": [{ "target": "dmg", "arch": ["arm64", "x64"] }],
+      "artifactName": "Lyricscape-${version}-mac-${arch}.${ext}"
+    },
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "artifactName": "Lyricscape-Setup-${version}.${ext}"
+    },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true }
+  }
+}
